@@ -1,0 +1,124 @@
+# Java Refactor Playground Simple Makefile
+# Works without Maven - uses basic Java tools
+
+.PHONY: help clean compile test run analyze fix benchmark
+
+# Default target
+help:
+	@echo "Java Refactor Playground - Code Quality Exercise (Simple Version)"
+	@echo "================================================================"
+	@echo ""
+	@echo "Available targets:"
+	@echo "  help              - Show this help message"
+	@echo "  clean             - Clean build artifacts"
+	@echo "  compile           - Compile the project"
+	@echo "  test              - Run tests (if JUnit available)"
+	@echo "  run               - Run the main application"
+	@echo "  analyze           - Run code quality analysis"
+	@echo "  fix               - Show fix suggestions"
+	@echo "  benchmark         - Run benchmark analysis"
+	@echo "  setup             - Setup the project"
+
+# Clean build artifacts
+clean:
+	@echo "Cleaning build artifacts..."
+	rm -rf target/
+	rm -rf reports/
+	rm -f *.class
+
+# Compile the project
+compile:
+	@echo "Compiling project..."
+	@./scripts/compile.sh
+
+# Run tests (if JUnit is available)
+test:
+	@echo "Running tests..."
+	@if [ -f "lib/junit-platform-console-standalone.jar" ]; then \
+		echo "Running JUnit tests..."; \
+		java -cp target/classes:target/test-classes:lib/junit-platform-console-standalone.jar org.junit.platform.console.ConsoleLauncher --scan-classpath; \
+	else \
+		echo "JUnit not found. Download JUnit 5 and place it in lib/ directory"; \
+		echo "Or run 'make setup' to download dependencies"; \
+	fi
+
+# Run the main application
+run:
+	@echo "Running main application..."
+	@java -cp target/classes com.library.Main
+
+# Run code quality analysis
+analyze:
+	@echo "Running code quality analysis..."
+	@./scripts/analyze_simple.sh
+
+# Show fix suggestions
+fix:
+	@echo "Code Quality Fix Suggestions"
+	@echo "============================"
+	@echo ""
+	@echo "1. Style Issues:"
+	@echo "   - Replace '== true' with direct boolean evaluation"
+	@echo "   - Replace '== false' with '!' operator"
+	@echo "   - Replace '== null' with 'is null' checks"
+	@echo ""
+	@echo "2. Logic Issues:"
+	@echo "   - Use enhanced for loops where possible"
+	@echo "   - Simplify boolean expressions"
+	@echo ""
+	@echo "3. Performance Issues:"
+	@echo "   - Use StringBuilder for string concatenation in loops"
+	@echo "   - Consider more efficient data structures"
+	@echo ""
+	@echo "Run 'make analyze' to see detailed analysis"
+
+# Run benchmark analysis
+benchmark:
+	@echo "Running benchmark analysis..."
+	@if [ -f "reports/code_quality_report_*.txt" ]; then \
+		echo "Benchmark results:"; \
+		ls -la reports/; \
+		echo ""; \
+		echo "Latest report:"; \
+		cat reports/code_quality_report_*.txt | tail -20; \
+	else \
+		echo "No benchmark results found. Run 'make analyze' first."; \
+	fi
+
+# Setup the project
+setup:
+	@echo "Setting up Java Refactor Playground..."
+	@./scripts/setup.sh
+
+# Individual analysis targets
+checkstyle:
+	@echo "Running Checkstyle analysis..."
+	@echo "Note: Install Maven and Checkstyle plugin for full analysis"
+	@echo "For now, run 'make analyze' for basic analysis"
+
+spotbugs:
+	@echo "Running SpotBugs analysis..."
+	@echo "Note: Install Maven and SpotBugs plugin for full analysis"
+	@echo "For now, run 'make analyze' for basic analysis"
+
+pmd:
+	@echo "Running PMD analysis..."
+	@echo "Note: Install Maven and PMD plugin for full analysis"
+	@echo "For now, run 'make analyze' for basic analysis"
+
+# Show project structure
+structure:
+	@echo "Project Structure:"
+	@echo "=================="
+	@find . -type f -name "*.java" | head -20
+	@echo ""
+	@echo "Total Java files: $$(find . -name "*.java" | wc -l)"
+
+# Show help for Maven version
+maven-help:
+	@echo "For full Maven-based analysis, install Maven and use:"
+	@echo "  mvn clean compile"
+	@echo "  mvn test"
+	@echo "  mvn checkstyle:check"
+	@echo "  mvn spotbugs:check"
+	@echo "  mvn pmd:check"
