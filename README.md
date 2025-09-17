@@ -15,12 +15,21 @@ java-refactor-playground/
 │       ├── BookTest.java          # Unit tests for Book class
 │       └── LibraryManagerTest.java # Unit tests for LibraryManager
 ├── tools/
-│   ├── analyze_code_quality.java  # Code quality analysis tool
-│   ├── auto_code_fixer_libraries_only.java # Auto-fixer using libraries
-│   └── benchmark_code_quality.java # Benchmarking tool
+│   ├── AnalyzeCodeQuality.java    # Code quality analysis tool
+│   ├── AutoCodeFixerLibrariesOnly.java # Auto-fixer using libraries
+│   └── BenchmarkCodeQuality.java  # Benchmarking tool
+├── scripts/
+│   ├── compile.sh                 # Simple compilation script
+│   ├── analyze_simple.sh          # Simple analysis script
+│   └── setup.sh                   # Setup script
 ├── pom.xml                        # Maven configuration
 ├── checkstyle.xml                 # Checkstyle configuration
-└── Makefile                       # Build automation
+├── build.sh                       # Cross-platform build script (Linux/macOS)
+├── build.bat                      # Cross-platform build script (Windows CMD)
+├── build.ps1                      # Cross-platform build script (Windows PowerShell)
+├── setup.sh                       # Setup script (Linux/macOS)
+├── setup.bat                      # Setup script (Windows CMD)
+└── setup.ps1                      # Setup script (Windows PowerShell)
 ```
 
 ## Features
@@ -33,64 +42,116 @@ java-refactor-playground/
 
 ## Quick Start
 
-1. **Install dependencies**:
+1. **Setup the project**:
    ```bash
-   make install
+   # Linux/macOS
+   ./setup.sh
+   
+   # Windows (Command Prompt)
+   setup.bat
+   
+   # Windows (PowerShell)
+   .\setup.ps1
    ```
 
 2. **Run the application**:
    ```bash
-   make run
+   # Linux/macOS
+   ./build.sh run
+   
+   # Windows (Command Prompt)
+   build.bat run
+   
+   # Windows (PowerShell)
+   .\build.ps1 run
    ```
 
 3. **Run tests**:
    ```bash
-   make test
+   # Linux/macOS
+   ./build.sh test
+   
+   # Windows (Command Prompt)
+   build.bat test
+   
+   # Windows (PowerShell)
+   .\build.ps1 test
    ```
 
 4. **Analyze code quality**:
    ```bash
-   make analyze
+   # Linux/macOS
+   ./build.sh analyze
+   
+   # Windows (Command Prompt)
+   build.bat analyze
+   
+   # Windows (PowerShell)
+   .\build.ps1 analyze
    ```
 
 ## Available Commands
 
+### Cross-Platform Build Scripts
+
+The project now uses cross-platform build scripts instead of Make:
+
+- **Linux/macOS**: `./build.sh <command>`
+- **Windows (Command Prompt)**: `build.bat <command>`
+- **Windows (PowerShell)**: `.\build.ps1 <command>`
+
 ### Basic Commands
-- `make help` - Show all available commands
-- `make install` - Install dependencies
-- `make clean` - Clean build artifacts
-- `make compile` - Compile the project
-- `make test` - Run tests
-- `make run` - Run the main application
+- `help` - Show all available commands
+- `install` - Install dependencies
+- `clean` - Clean build artifacts
+- `compile` - Compile the project
+- `test` - Run tests
+- `run` - Run the main application
 
 ### Code Quality Commands
-- `make lint` - Run all linting tools (Checkstyle, SpotBugs, PMD)
-- `make analyze` - Run comprehensive code quality analysis
-- `make fix` - Run automated code fixes
-- `make test-coverage` - Run tests with coverage report
+- `lint` - Run all linting tools (Checkstyle, SpotBugs, PMD)
+- `analyze` - Run comprehensive code quality analysis
+- `fix` - Run automated code fixes
+- `test-coverage` - Run tests with coverage report
 
 ### Individual Tools
-- `make checkstyle` - Run Checkstyle analysis
-- `make spotbugs` - Run SpotBugs analysis
-- `make pmd` - Run PMD analysis
-- `make jacoco` - Generate coverage report
+- `checkstyle` - Run Checkstyle analysis
+- `spotbugs` - Run SpotBugs analysis
+- `pmd` - Run PMD analysis
+- `jacoco` - Generate coverage report
 
 ### Benchmarking Commands
-- `make benchmark-initial` - Record initial code quality state
-- `make benchmark-post-autofix` - Record state after auto-fix
-- `make benchmark-post-ai` - Record state after AI fixes
-- `make benchmark-compare` - Compare all benchmark stages
-- `make benchmark-full` - Run complete benchmark workflow
+- `benchmark-initial` - Record initial code quality state
+- `benchmark-post-autofix` - Record state after auto-fix
+- `benchmark-post-ai` - Record state after AI fixes
+- `benchmark-compare` - Compare all benchmark stages
+- `benchmark-report` - Generate benchmark report
+- `benchmark-full` - Run complete benchmark workflow
+
+### Maven Commands (Alternative)
+
+You can also use Maven directly:
+
+```bash
+# Basic Maven commands
+mvn clean compile
+mvn test
+mvn exec:java -Dexec.mainClass="com.library.Main"
+
+# With profiles
+mvn test -Ptest-coverage
+mvn validate -Panalyze
+```
 
 ## Educational Exercise
 
 This project is designed for a code quality improvement exercise:
 
-1. **Initial Analysis**: Run `make analyze` to see current code quality issues
-2. **Auto-Fix**: Run `make fix` to apply automated fixes
-3. **Re-Analysis**: Run `make analyze` again to see improvements
+1. **Initial Analysis**: Run `./build.sh analyze` to see current code quality issues
+2. **Auto-Fix**: Run `./build.sh fix` to apply automated fixes
+3. **Re-Analysis**: Run `./build.sh analyze` again to see improvements
 4. **Manual Fixes**: Use AI or manual intervention for remaining issues
-5. **Benchmarking**: Use `make benchmark-full` to track progress
+5. **Benchmarking**: Use `./build.sh benchmark-full` to track progress
 
 ## Code Quality Issues
 
@@ -110,7 +171,7 @@ The project contains various intentional issues:
 - **SpotBugs**: Static analysis for bug detection
 - **PMD**: Code quality analysis and rule enforcement
 - **JaCoCo**: Code coverage analysis
-- **Make**: Build automation and task runner
+- **Cross-Platform Scripts**: Bash, Batch, and PowerShell scripts for build automation
 
 ## Learning Objectives
 
@@ -126,7 +187,7 @@ After completing this exercise, students will:
 
 - Java 11 or higher
 - Maven 3.6 or higher
-- Make (optional, for convenience commands)
+- Bash (Linux/macOS) or Command Prompt/PowerShell (Windows)
 
 ## Contributing
 
